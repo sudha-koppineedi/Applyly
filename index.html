@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applyly - Job Application Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                    <polyline points="13 2 13 9 20 9"></polyline>
+                    <line x1="9" y1="15" x2="15" y2="15"></line>
+                    <line x1="9" y1="11" x2="15" y2="11"></line>
+                </svg>
+                <span>Applyly</span>
+            </div>
+            <button class="sidebar-toggle" aria-label="Toggle sidebar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-view="dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-item" data-view="applications">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                    <polyline points="13 2 13 9 20 9"></polyline>
+                </svg>
+                <span>Applications</span>
+            </button>
+            <button class="nav-item" data-view="analytics">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="2" x2="12" y2="22"></line>
+                    <path d="M17 5H9.5a1.5 1.5 0 0 0 0 3H17"></path>
+                    <path d="M15.5 13H9a1.5 1.5 0 0 0 0 3h6.5"></path>
+                </svg>
+                <span>Analytics</span>
+            </button>
+            <button class="nav-item" data-view="settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m6.08 0l4.24-4.24M1 12h6m6 0h6m-1.78 7.78l-4.24-4.24m-6.08 0l-4.24 4.24"></path>
+                </svg>
+                <span>Settings</span>
+            </button>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1>Job Application Tracker</h1>
+                <p class="subtitle">Track every opportunity from application to offer.</p>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search applications..." aria-label="Search jobs">
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="addJobBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Add Job</span>
+                    </button>
+                    <button class="btn btn-tertiary" id="importBtn" title="Import from JSON">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span>Import</span>
+                    </button>
+                    <button class="btn btn-tertiary" id="exportBtn" title="Export as CSV">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Export</span>
+                    </button>
+                    <button class="btn btn-tertiary" id="themeToggle" title="Toggle dark/light mode">
+                        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard View -->
+        <div class="view active" id="dashboardView">
+            <!-- Statistics Cards -->
+            <section class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalStat">0</div>
+                    <div class="stat-label">Total Applications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="appliedStat">0</div>
+                    <div class="stat-label">Applied</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="screeningStat">0</div>
+                    <div class="stat-label">Screening</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="interviewStat">0</div>
+                    <div class="stat-label">Interviews</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="offerStat">0</div>
+                    <div class="stat-label">Offers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="rejectedStat">0</div>
+                    <div class="stat-label">Rejected</div>
+                </div>
+            </section>
+
+            <!-- Recent Applications -->
+            <section class="recent-section">
+                <h2>Recent Applications</h2>
+                <div class="recent-list" id="recentList">
+                    <div class="empty-message">No applications yet</div>
+                </div>
+            </section>
+
+            <!-- Kanban Board -->
+            <section class="kanban-section">
+                <div class="kanban-header">
+                    <h2>Job Pipeline</h2>
+                    <div class="kanban-controls">
+                        <div class="filter-group">
+                            <select id="statusFilter" aria-label="Filter by status">
+                                <option value="">All Statuses</option>
+                                <option value="Applied">Applied</option>
+                                <option value="Screening">Screening</option>
+                                <option value="Interview">Interview</option>
+                                <option value="Offer">Offer</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                            <select id="jobTypeFilter" aria-label="Filter by job type">
+                                <option value="">All Types</option>
+                                <option value="Full-time">Full-time</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Internship">Internship</option>
+                                <option value="Contract">Contract</option>
+                                <option value="Freelance">Freelance</option>
+                            </select>
+                            <select id="priorityFilter" aria-label="Filter by priority">
+                                <option value="">All Priorities</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                            <select id="sortInput" aria-label="Sort applications">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="company-asc">Company A-Z</option>
+                                <option value="company-desc">Company Z-A</option>
+                                <option value="priority">Priority</option>
+                            </select>
+                            <button class="btn btn-small" id="clearFiltersBtn">Clear Filters</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kanban-board" id="kanbanBoard">
+                    <!-- Columns will be dynamically generated -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Applications View -->
+        <div class="view" id="applicationsView">
+            <div class="view-header">
+                <h2>All Applications</h2>
+                <button class="btn btn-secondary" id="addJobBtn2">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>Add Job</span>
+                </button>
+            </div>
+            <div class="applications-list" id="applicationsList">
+                <!-- Applications will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Analytics View -->
+        <div class="view" id="analyticsView">
+            <div class="view-header">
+                <h2>Analytics</h2>
+            </div>
+            <div class="analytics-container">
+                <div class="analytics-row">
+                    <div class="analytics-card">
+                        <h3>Applications by Status</h3>
+                        <svg id="statusChart" class="chart" viewBox="0 0 400 300"></svg>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Conversion Rates</h3>
+                        <div class="conversion-stats">
+                            <div class="conversion-item">
+                                <span>Interview Rate</span>
+                                <div class="conversion-value" id="interviewRate">0%</div>
+                            </div>
+                            <div class="conversion-item">
+                                <span>Offer Rate</span>
+                                <div class="conversion-value" id="offerRate">0%</div>
+                            </div>
+                            <div class="conversion-item">
+                                <span>Rejection Rate</span>
+                                <div class="conversion-value" id="rejectionRate">0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="analytics-row">
+                    <div class="analytics-card full-width">
+                        <h3>Applications Over Time</h3>
+                        <svg id="timelineChart" class="chart" viewBox="0 0 800 300"></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings View -->
+        <div class="view" id="settingsView">
+            <div class="view-header">
+                <h2>Settings</h2>
+            </div>
+            <div class="settings-container">
+                <div class="settings-section">
+                    <h3>Appearance</h3>
+                    <div class="settings-item">
+                        <label for="themeSelect">Theme</label>
+                        <div class="theme-options">
+                            <button class="theme-option active" data-theme="light">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="5"></circle>
+                                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                                </svg>
+                                Light
+                            </button>
+                            <button class="theme-option" data-theme="dark">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                                </svg>
+                                Dark
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Data Management</h3>
+                    <div class="settings-item">
+                        <label>Export Data</label>
+                        <p class="setting-description">Download all your job applications as CSV</p>
+                        <button class="btn btn-secondary" id="exportBtnSettings">Export as CSV</button>
+                    </div>
+                    <div class="settings-item">
+                        <label>Import Data</label>
+                        <p class="setting-description">Import job applications from a JSON file</p>
+                        <button class="btn btn-secondary" id="importBtnSettings">Import from JSON</button>
+                    </div>
+                    <div class="settings-item danger">
+                        <label>Clear All Data</label>
+                        <p class="setting-description">Permanently delete all job applications</p>
+                        <button class="btn btn-danger" id="clearAllBtn">Clear All Applications</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Add/Edit Job Modal -->
+    <div class="modal" id="jobModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Job Application</h2>
+                <button class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <form id="jobForm" class="job-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="company">Company Name *</label>
+                        <input type="text" id="company" required aria-label="Company name">
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Job Role *</label>
+                        <input type="text" id="role" required aria-label="Job role">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" aria-label="Job location">
+                    </div>
+                    <div class="form-group">
+                        <label for="jobType">Job Type</label>
+                        <select id="jobType" aria-label="Job type">
+                            <option value="">Select Type</option>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Freelance">Freelance</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="applicationDate">Application Date *</label>
+                        <input type="date" id="applicationDate" required aria-label="Application date">
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Status *</label>
+                        <select id="status" required aria-label="Application status">
+                            <option value="">Select Status</option>
+                            <option value="Applied">Applied</option>
+                            <option value="Screening">Screening</option>
+                            <option value="Interview">Interview</option>
+                            <option value="Offer">Offer</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority" aria-label="Priority level">
+                            <option value="">Select Priority</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="salary">Salary</label>
+                        <input type="text" id="salary" aria-label="Salary expectation">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="url">Job Application URL</label>
+                    <input type="url" id="url" placeholder="https://" aria-label="Job application URL">
+                    <small class="form-hint">Only http:// and https:// URLs are allowed</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recruiterName">Recruiter Name</label>
+                        <input type="text" id="recruiterName" aria-label="Recruiter name">
+                    </div>
+                    <div class="form-group">
+                        <label for="recruiterEmail">Recruiter Email</label>
+                        <input type="email" id="recruiterEmail" aria-label="Recruiter email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" rows="3" aria-label="Additional notes"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="resumeUpload">Resume Used</label>
+                    <p class="form-hint">Upload the resume you used for this application</p>
+                    <div class="resume-upload-area" id="resumeUploadArea">
+                        <input type="file" id="resumeUpload" accept=".pdf,.doc,.docx" aria-label="Resume file">
+                        <div class="resume-upload-placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <span>Click to upload or drag and drop</span>
+                            <small>PDF, DOC, or DOCX (Max 10MB)</small>
+                        </div>
+                    </div>
+                    <div class="resume-preview" id="resumePreview" style="display: none;">
+                        <div class="resume-info">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                                <polyline points="13 2 13 9 20 9"></polyline>
+                            </svg>
+                            <div class="resume-details">
+                                <div class="resume-name" id="resumeName"></div>
+                                <div class="resume-meta" id="resumeMeta"></div>
+                            </div>
+                        </div>
+                        <div class="resume-actions">
+                            <button type="button" class="btn btn-small btn-tertiary" id="removeResumeBtn">Remove</button>
+                            <button type="button" class="btn btn-small btn-secondary" id="replaceResumeBtn">Replace</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-errors" id="formErrors"></div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-tertiary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Job Details Modal -->
+    <div class="modal" id="detailsModal">
+        <div class="modal-content modal-details">
+            <div class="modal-header">
+                <h2>Job Details</h2>
+                <button class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="details-content" id="detailsContent">
+                <!-- Details will be populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2 id="confirmTitle">Confirm Action</h2>
+                <button class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <p id="confirmMessage">Are you sure?</p>
+            <div class="form-actions">
+                <button type="button" class="btn btn-tertiary" id="confirmCancel">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmConfirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- Hidden file inputs -->
+    <input type="file" id="fileInput" accept=".json" style="display: none;">
+    <input type="file" id="resumeUploadHidden" accept=".pdf,.doc,.docx" style="display: none;">
+
+    <script src="script.js"></script>
+</body>
+</html>
