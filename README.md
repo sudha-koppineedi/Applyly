@@ -1,2 +1,2 @@
 # Applyly
-Job tracker 
+Job tracker.
